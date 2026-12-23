@@ -8,9 +8,7 @@ function initThreeJS() {
 
     console.log('Three.js loaded successfully!');
 
-    // ============================================
     // DOM REFS
-    // ============================================
     const posYEl = document.getElementById('posY');
     const statusTextEl = document.getElementById('statusText');
     const scanProgressEl = document.getElementById('scanProgress');
@@ -23,9 +21,7 @@ function initThreeJS() {
     const container = document.getElementById('scene-container');
     const canvas = document.getElementById('three-canvas');
 
-    // ============================================
     // THREE.JS SETUP
-    // ============================================
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x0a0a18);
     scene.fog = new THREE.FogExp2(0x0a0a18, 0.004);
@@ -57,9 +53,7 @@ function initThreeJS() {
     controls.minDistance = 8;
     controls.maxDistance = 35;
 
-    // ============================================
     // LIGHTING
-    // ============================================
     const ambient = new THREE.AmbientLight(0x334466, 0.5);
     scene.add(ambient);
 
@@ -78,9 +72,7 @@ function initThreeJS() {
     rimLight.position.set(-5, 3, 10);
     scene.add(rimLight);
 
-    // ============================================
     // GROUND
-    // ============================================
     const groundMat = new THREE.MeshStandardMaterial({ color: 0x0a0a18, roughness: 0.9 });
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(35, 35), groundMat);
     ground.rotation.x = -Math.PI / 2;
@@ -92,9 +84,7 @@ function initThreeJS() {
     grid.position.y = -0.79;
     scene.add(grid);
 
-    // ============================================
     // TANK (Left side)
-    // ============================================
     const tankW = 14, tankD = 12;
     const tankGroup = new THREE.Group();
     tankGroup.position.set(-5, 0, 0);
@@ -183,9 +173,7 @@ function initThreeJS() {
     tankGroup.add(makeLabel('+12V', new THREE.Vector3(-tankW/2 + 0.3, 0.05, 0), '#ff8844'));
     tankGroup.add(makeLabel('0V', new THREE.Vector3(tankW/2 - 0.3, 0.05, 0), '#44ff88'));
 
-    // ============================================
     // RAILS & CARRIAGE
-    // ============================================
     const railMat = new THREE.MeshStandardMaterial({ color: 0x556688, metalness: 0.7, roughness: 0.3 });
     const railPositions = [{ x: -tankW/2 - 0.8, z: 0 }, { x: tankW/2 + 0.8, z: 0 }];
     railPositions.forEach(r => {
@@ -206,9 +194,7 @@ function initThreeJS() {
     carriagePlate.receiveShadow = true;
     carriageGroup.add(carriagePlate);
 
-    // ============================================
     // 5 PROBES ON CARRIAGE
-    // ============================================
     const probeX = [-4.5, -2.25, 0, 2.25, 4.5];
     const probeColors = [0xff4444, 0xff8844, 0xffcc44, 0x44ff44, 0x44aaff];
     const probeGroup = new THREE.Group();
@@ -242,9 +228,7 @@ function initThreeJS() {
         probes.push({ group, glow });
     });
 
-    // ============================================
     // BREADBOARD WITH ESP32 & COMPONENTS (Right side)
-    // ============================================
     const electronicsGroup = new THREE.Group();
     electronicsGroup.position.set(7, 0.2, 0);
     scene.add(electronicsGroup);
@@ -280,9 +264,7 @@ function initThreeJS() {
         electronicsGroup.add(line);
     }
 
-    // ============================================
     // ESP32 MODULE
-    // ============================================
     const esp32Mat = new THREE.MeshStandardMaterial({
         color: 0x1a3a1a,
         metalness: 0.3,
@@ -311,9 +293,7 @@ function initThreeJS() {
         electronicsGroup.add(pin);
     }
 
-    // ============================================
     // A4988 DRIVERS (2x)
-    // ============================================
     const driverMat = new THREE.MeshStandardMaterial({
         color: 0x1a2a3a,
         metalness: 0.4,
@@ -345,9 +325,7 @@ function initThreeJS() {
         }
     });
 
-    // ============================================
     // ADS1115 ADC MODULE
-    // ============================================
     const adsMat = new THREE.MeshStandardMaterial({
         color: 0x1a3a3a,
         metalness: 0.3,
@@ -364,9 +342,7 @@ function initThreeJS() {
         electronicsGroup.add(pin);
     }
 
-    // ============================================
     // MG995 SERVO
-    // ============================================
     const servoMat = new THREE.MeshStandardMaterial({
         color: 0xaa8866,
         metalness: 0.3,
@@ -387,9 +363,7 @@ function initThreeJS() {
     horn.position.set(2.0, 0.15, 0.5);
     electronicsGroup.add(horn);
 
-    // ============================================
     // RELAY MODULE (4-channel)
-    // ============================================
     const relayMat = new THREE.MeshStandardMaterial({
         color: 0x2a1a1a,
         metalness: 0.3,
@@ -408,9 +382,7 @@ function initThreeJS() {
         electronicsGroup.add(led);
     }
 
-    // ============================================
     // WIRING (visual connections)
-    // ============================================
     const wireMat = new THREE.LineBasicMaterial({ color: 0xff8844 });
 
     function createWire(start, end, color = 0xff8844) {
@@ -477,18 +449,14 @@ function initThreeJS() {
         scene.add(wire);
     }
 
-    // ============================================
     // LABELS FOR ELECTRONICS
-    // ============================================
     electronicsGroup.add(makeLabel('ESP32', new THREE.Vector3(-1.8, 0.4, 0.5), '#88ff88'));
     electronicsGroup.add(makeLabel('A4988 x2', new THREE.Vector3(-1.3, 0.4, -1.2), '#ff8844'));
     electronicsGroup.add(makeLabel('ADS1115', new THREE.Vector3(0.2, 0.4, 0.5), '#4488ff'));
     electronicsGroup.add(makeLabel('MG995 Servo', new THREE.Vector3(1.8, 0.4, 0.5), '#ffaa44'));
     electronicsGroup.add(makeLabel('Relay 4CH', new THREE.Vector3(-0.3, 0.4, -0.5), '#ff4444'));
 
-    // ============================================
     // STATE & SOCKET
-    // ============================================
     let currentY = 0;
     let isScanning = false;
 
@@ -524,9 +492,7 @@ function initThreeJS() {
         scanProgressEl.textContent = 'Done';
     });
 
-    // ============================================
     // CHAT
-    // ============================================
     async function sendChat() {
         const q = chatInput.value.trim();
         if (!q) return;
@@ -552,9 +518,7 @@ function initThreeJS() {
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
-    // ============================================
     // UI EVENTS
-    // ============================================
     document.getElementById('btnHome').addEventListener('click', () => {
         socket.emit('move_to', { y: 0 });
         statusTextEl.textContent = 'Homed';
@@ -599,9 +563,7 @@ function initThreeJS() {
     chatSend.addEventListener('click', sendChat);
     chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
 
-    // ============================================
     // RESIZE & ANIMATION
-    // ============================================
     function resize() {
         const w = container.clientWidth;
         const h = container.clientHeight;
@@ -635,7 +597,5 @@ function initThreeJS() {
     console.log('AESE Real Hardware Simulation loaded!');
 }
 
-// ============================================
 // START
-// ============================================
 initThreeJS();
