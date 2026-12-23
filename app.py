@@ -17,11 +17,9 @@ app = Flask(__name__)
 app.config['SECRET_KEY'] = 'aese_secret_key'
 socketio = SocketIO(app, cors_allowed_origins="*")
 
-# ============================================================
 # CHATBOT TRAINING DATA - Comprehensive Knowledge Base
-# ============================================================
 question_data = [
-    # --- General ---
+    # General
     ("hello", "greeting"),
     ("hi", "greeting"),
     ("hey", "greeting"),
@@ -32,7 +30,7 @@ question_data = [
     ("thank you", "greeting"),
     ("help", "greeting"),
     
-    # --- What is the experiment ---
+    # What is the experiment
     ("what is the experiment", "experiment"),
     ("what is this experiment", "experiment"),
     ("explain the experiment", "experiment"),
@@ -40,7 +38,7 @@ question_data = [
     ("rheographic tank", "experiment"),
     ("what does this do", "experiment"),
     
-    # --- Hardware ---
+    # Hardware
     ("hardware", "hardware"),
     ("components", "hardware"),
     ("what hardware", "hardware"),
@@ -63,7 +61,7 @@ question_data = [
     ("electrode", "hardware"),
     ("plates", "hardware"),
     
-    # --- Physics ---
+    # Physics
     ("physics", "physics"),
     ("electric field", "physics"),
     ("what is electric field", "physics"),
@@ -86,7 +84,7 @@ question_data = [
     ("gauss", "physics"),
     ("faraday cage", "physics"),
     
-    # --- Measurement ---
+    # Measurement
     ("measure", "measurement"),
     ("measurement", "measurement"),
     ("voltage measurement", "measurement"),
@@ -96,7 +94,7 @@ question_data = [
     ("packet", "measurement"),
     ("data packet", "measurement"),
     
-    # --- Controls ---
+    # Controls
     ("move", "control"),
     ("movement", "control"),
     ("carriage movement", "control"),
@@ -106,7 +104,7 @@ question_data = [
     ("y position", "control"),
     ("scan", "control"),
     
-    # --- Data ---
+    # Data
     ("csv", "data"),
     ("export", "data"),
     ("data export", "data"),
@@ -114,13 +112,13 @@ question_data = [
     ("data table", "data"),
     ("measurements", "data"),
     
-    # --- Simulation ---
+    # Simulation
     ("simulation", "simulation"),
     ("how to use", "simulation"),
     ("controls", "simulation"),
     ("buttons", "simulation"),
     
-    # --- Math ---
+    # Math
     ("formula", "math"),
     ("equation", "math"),
     ("v(x)", "math"),
@@ -145,9 +143,7 @@ models = {
 
 print("AI models trained successfully!")
 
-# ============================================================
 # COMPREHENSIVE ANSWER DATABASE
-# ============================================================
 def get_answer(intent):
     answers = {
         'greeting': """Hello! I'm your AESE simulation assistant. I can help you understand:
@@ -313,9 +309,7 @@ The simulation models the real experiment in 3D, showing the tank, probes, and t
     }
     return answers.get(intent, "I don't have a specific answer for that. Try asking about: the experiment, hardware, ESP32, physics, measurements, controls, or data export.")
 
-# ============================================================
 # ROUTES
-# ============================================================
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -334,7 +328,6 @@ def chat():
     # Use Random Forest as primary classifier with fallback
     vec = vectorizer.transform([question])
     
-    # Try primary model
     primary_model = models['random_forest']
     intent = primary_model.predict(vec)[0]
     confidence = np.max(primary_model.predict_proba(vec))
@@ -355,9 +348,7 @@ def chat():
     # Add intent info for debugging (optional)
     return jsonify({'answer': answer, 'intent': intent})
 
-# ============================================================
 # SOCKETIO EVENTS
-# ============================================================
 @socketio.on('connect')
 def handle_connect():
     print('Client connected')
@@ -383,8 +374,6 @@ def handle_scan(data):
         socketio.emit('scan_complete', {'status': 'done'})
     threading.Thread(target=scan_task).start()
 
-# ============================================================
 # MAIN
-# ============================================================
 if __name__ == '__main__':
     socketio.run(app, host='0.0.0.0', port=5000, debug=True)
